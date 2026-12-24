@@ -1,0 +1,27 @@
+# Local configuration and secrets
+/config.yaml
+.env
+.env.*
+!.env.example
+
+# Runtime data (database, logs, images, caches, exports, downloads, models)
+/data/
+*.log
+*.part
+.cfg-*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini

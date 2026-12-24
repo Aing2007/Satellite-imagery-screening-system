@@ -1,0 +1,20 @@
+# ใช้:  docker compose up -d --build     เปิด
+#       docker compose down               ปิด
+# ใช้ config.yaml และโฟลเดอร์ data/ ร่วมกับการเปิดแบบปกติ (start.command / start.bat)
+services:
+  meteor-viewer:
+    build:
+      context: .
+      args:
+        WITH_AI: "0"              # เปลี่ยนเป็น "1" เพื่อใส่ส่วน AI (PyTorch) ใน image แล้วรัน docker-start ใหม่
+    image: meteor-viewer:1.3.0
+    container_name: meteor-viewer
+    restart: unless-stopped
+    user: "${UID:-1000}:${GID:-1000}"
+    ports:
+      - "127.0.0.1:8765:8765"   # หน้าเว็บ — เปิดได้เฉพาะเครื่องนี้
+      - "8766:8766"             # รับภาพจาก Pi โดยตรง (ใช้เมื่อเปิด push ในหน้าตั้งค่า)
+    volumes:
+      - ./:/host                # config.yaml + data/ อยู่ในโฟลเดอร์โปรแกรมบนเครื่อง
+    environment:
+      - TZ=Asia/Bangkok

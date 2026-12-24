@@ -1,0 +1,8 @@
+.venv
+data
+config.yaml
+tests
+tools
+__pycache__
+*.pyc
+.pytest_cache

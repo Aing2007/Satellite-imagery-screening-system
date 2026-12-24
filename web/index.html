@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คลังภาพดาวเทียม METEOR</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313233A'/%3E%3Cpath d='M5 24 Q16 2 27 24' fill='none' stroke='%236E95F0' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='13' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 20 Q15 -6 28 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="15" cy="7.5" r="2.6" fill="currentColor"/></svg>
+    คลังภาพดาวเทียม METEOR
+  </div>
+  <nav class="nav" aria-label="เมนูหลัก">
+    <a href="#/library">คลังภาพ</a>
+    <a href="#/aiview">ผล AI</a>
+    <a href="#/sync">ดึงภาพ</a>
+    <a href="#/compare">เทียบภาพ</a>
+    <a href="#/timelapse">ภาพต่อเนื่อง</a>
+    <a href="#/export">ส่งออก</a>
+    <a href="#/processing">AI จำแนกภาพ</a>
+    <a href="#/storage">พื้นที่เก็บ</a>
+    <a href="#/status">สถานะ</a>
+    <a href="#/settings">ตั้งค่า</a>
+  </nav>
+  <button class="pill" id="netpill" title="สถานะการเชื่อมต่อสถานี"><i></i><span>กำลังตรวจ…</span></button>
+</header>
+<main id="view" tabindex="-1"></main>
+<div id="selbar" class="selbar hidden" role="region" aria-label="ภาพที่เลือก"></div>
+<div id="viewer" class="viewer hidden" role="dialog" aria-modal="true" aria-label="ดูภาพ"></div>
+<dialog id="purgedlg" class="dlg" aria-labelledby="pdl-t"></dialog>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
